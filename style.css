@@ -1,0 +1,72 @@
+/* Cores do tema: altere aqui */
+:root {
+  --fundo: #0f1720;
+  --cartao: #1a2532;
+  --borda: #2b3a4c;
+  --texto: #eef3f8;
+  --suave: #94a7bb;
+  --destaque: #2fd39a;
+  --perigo: #ff7b7b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body {
+  background: var(--fundo); color: var(--texto);
+  font: 17px/1.4 system-ui, Roboto, sans-serif;
+  max-width: 520px; margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px calc(110px + env(safe-area-inset-bottom));
+}
+header { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+h1 { font-size: 1.6rem; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; background: var(--cartao); }
+button:active, .item:active { transform: scale(.97); }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+.voltar { width: 48px; height: 48px; border-radius: 14px; font-size: 2rem; line-height: 1; }
+
+/* Lista */
+.vazio { text-align: center; color: var(--suave); padding-top: 18vh; }
+.vazio h2 { color: var(--texto); margin: 8px 0; }
+.vazio-icone { font-size: 4rem; }
+ul { list-style: none; display: grid; gap: 12px; }
+.item { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; border-radius: 20px; text-align: left; }
+.miniatura { width: 76px; height: 76px; flex: none; border-radius: 14px; object-fit: cover; background: var(--borda); display: grid; place-items: center; font-size: 2rem; }
+.item div { min-width: 0; overflow-wrap: anywhere; }
+.item strong { display: block; }
+.item small { display: block; color: var(--suave); margin-bottom: 6px; }
+
+/* Placa no estilo Mercosul */
+.placa { display: inline-block; background: #fff; color: #111; border-top: 6px solid #1d4ed8; border-radius: 5px; padding: 0 10px; font-weight: 800; letter-spacing: 2px; }
+
+.fab {
+  position: fixed; right: max(20px, calc(50% - 240px)); bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 68px; height: 68px; border-radius: 22px; font-size: 2.4rem;
+  background: var(--destaque); color: #05261a; box-shadow: 0 8px 24px #0008;
+}
+
+/* Formulário */
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; color: var(--suave); }
+input { width: 100%; height: 54px; padding: 0 16px; font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; }
+input[name="placa"] { text-transform: uppercase; }
+.foto-campo { position: relative; place-items: center; justify-content: stretch; min-height: 130px; border: 2px dashed var(--borda); border-radius: 20px; overflow: hidden; align-content: center; }
+.foto-campo input { position: absolute; inset: 0; height: 100%; opacity: 0; }
+.foto-campo:focus-within { border-color: var(--destaque); }
+#previa { width: 100%; height: 190px; object-fit: cover; }
+.principal { height: 60px; border-radius: 18px; font-weight: 700; background: var(--destaque); color: #05261a; }
+
+/* Painel */
+.resumo { text-align: center; margin-bottom: 20px; }
+.resumo img { width: 100%; height: 190px; object-fit: cover; border-radius: 20px; margin-bottom: 14px; }
+.resumo h2 { font-size: 1.4rem; overflow-wrap: anywhere; }
+.resumo p { color: var(--suave); margin-bottom: 10px; }
+.resumo .km { font-size: 3rem; font-weight: 800; color: var(--destaque); font-variant-numeric: tabular-nums; margin-top: 8px; }
+.km span { font-size: 1.1rem; color: var(--suave); margin-left: 6px; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.acoes button { min-height: 116px; border-radius: 22px; font-weight: 600; border: 1px solid var(--borda); }
+.acoes span { display: block; font-size: 2.2rem; margin-bottom: 6px; }
+.excluir { display: block; margin: 28px auto 0; padding: 14px 20px; border-radius: 14px; background: none; color: var(--perigo); }
+
+/* Aviso temporário */
+#aviso { position: fixed; left: 16px; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); max-width: 488px; margin: auto; padding: 14px; text-align: center; border-radius: 14px; background: #eef3f8; color: #0f1720; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#aviso.visivel { opacity: 1; }
