@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1720">
+  <title>Meu Veículo</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="voltar" class="voltar" aria-label="Voltar" hidden>‹</button>
+    <h1 id="titulo">Meu Veículo</h1>
+  </header>
+
+  <main>
+    <!-- Tela 1: lista -->
+    <section id="tela-lista">
+      <div id="vazio" class="vazio">
+        <p class="vazio-icone">🚗</p>
+        <h2>Nenhum veículo ainda</h2>
+        <p>Toque no botão + para cadastrar o primeiro.</p>
+      </div>
+      <ul id="lista"></ul>
+      <button id="adicionar" class="fab" aria-label="Adicionar veículo">+</button>
+    </section>
+
+    <!-- Tela 2: cadastro -->
+    <section id="tela-form" hidden>
+      <form id="form">
+        <label class="foto-campo">
+          <img id="previa" alt="Foto escolhida" hidden>
+          <span id="foto-texto">📷 Adicionar foto (opcional)</span>
+          <input id="foto" type="file" accept="image/*">
+        </label>
+        <label>Marca<input name="marca" required maxlength="30" placeholder="Ex.: Fiat"></label>
+        <label>Modelo<input name="modelo" required maxlength="40" placeholder="Ex.: Argo 1.0"></label>
+        <label>Ano<input name="ano" type="number" inputmode="numeric" required min="1900" placeholder="Ex.: 2022"></label>
+        <label>Placa<input name="placa" required maxlength="8" autocapitalize="characters" placeholder="ABC1D23" pattern="[A-Za-z]{3}-?[0-9][A-Za-z0-9][0-9]{2}" title="Formato ABC1234 ou ABC1D23"></label>
+        <label>Quilometragem atual<input name="km" type="number" inputmode="numeric" required min="0" max="9999999" placeholder="Ex.: 35000"></label>
+        <button class="principal">Salvar veículo</button>
+      </form>
+    </section>
+
+    <!-- Tela 3: painel do veículo -->
+    <section id="tela-painel" hidden>
+      <div id="resumo" class="resumo"></div>
+      <div class="acoes">
+        <button data-acao="Abastecimento" data-etapa="2"><span>⛽</span>Abastecimento</button>
+        <button data-acao="Despesa" data-etapa="2"><span>💰</span>Despesa</button>
+        <button data-acao="Manutenção" data-etapa="2"><span>🔧</span>Manutenção</button>
+        <button data-acao="Histórico" data-etapa="3"><span>📋</span>Histórico</button>
+      </div>
+      <button id="excluir" class="excluir">Excluir veículo</button>
+    </section>
+  </main>
+
+  <div id="aviso" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
